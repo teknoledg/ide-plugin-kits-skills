@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0",
+  "repository": "teknoledg/ide-plugin-kits-skills",
+  "canonicalSkillRoot": "skills",
+  "domains": [
+    "governance",
+    "orchestration",
+    "design-engineering",
+    "documentation",
+    "security-identity",
+    "privacy-data",
+    "delivery-devops",
+    "product-operations",
+    "research-intelligence",
+    "memory-context"
+  ],
+  "skills": [
+    {
+      "name": "governed-builds",
+      "path": "skills/governed-builds",
+      "status": "stable",
+      "domain": "governance",
+      "tags": ["verification", "ci", "release", "gates", "audit"],
+      "commercialExtension": "governed-builds-plugin"
+    },
+    {
+      "name": "governed-delivery-generator",
+      "path": "skills/governed-delivery-generator",
+      "status": "stable",
+      "domain": "delivery-devops",
+      "tags": ["bootstrap", "stack", "delivery", "orchestration"],
+      "commercialExtension": "governed-delivery-generator-plugin"
+    },
+    {
+      "name": "hierarchical-agent-orchestration",
+      "path": "skills/hierarchical-agent-orchestration",
+      "status": "stable",
+      "domain": "orchestration",
+      "tags": ["multi-agent", "director", "subagents", "governance", "handoffs"],
+      "commercialExtension": "agent-orchestration-plugin"
+    },
+    {
+      "name": "hierarchical-atomic-design-system",
+      "path": "skills/hierarchical-atomic-design-system",
+      "status": "stable",
+      "domain": "design-engineering",
+      "tags": ["design-system", "tokens", "components", "accessibility", "ui"],
+      "commercialExtension": "design-system-plugin"
+    },
+    {
+      "name": "multimodal-docs-suite",
+      "path": "skills/multimodal-docs-suite",
+      "status": "stable",
+      "domain": "documentation",
+      "tags": ["documentation", "specifications", "runbooks", "mermaid", "multimodal"],
+      "commercialExtension": "multimodal-docs-plugin"
+    },
+    {
+      "name": "multimodal-passwordless-auth",
+      "path": "skills/multimodal-passwordless-auth",
+      "status": "stable",
+      "domain": "security-identity",
+      "tags": ["auth", "passkeys", "otp", "magic-link", "oauth"],
+      "commercialExtension": "multimodal-passwordless-auth-plugin"
+    },
+    {
+      "name": "ui-motion",
+      "path": "skills/ui-motion",
+      "status": "stable",
+      "domain": "design-engineering",
+      "tags": ["motion", "microinteraction", "accessibility", "ui"],
+      "commercialExtension": "ui-motion-plugin"
+    }
+  ],
+  "extractionBacklog": [
+    {
+      "name": "private-by-default",
+      "status": "candidate",
+      "domain": "privacy-data",
+      "source": "CursorPluginKits privacy architecture / Akita integration"
+    },
+    {
+      "name": "secrets-governance",
+      "status": "candidate",
+      "domain": "security-identity",
+      "source": "Akita secret scan, move and clear workflows"
+    },
+    {
+      "name": "ai-project-governance",
+      "status": "candidate",
+      "domain": "governance",
+      "source": "ACCPT / AI build project governance"
+    },
+    {
+      "name": "rbac-subscription-architecture",
+      "status": "candidate",
+      "domain": "product-operations",
+      "source": "CursorPluginKits RBAC + subscription tier methods"
+    },
+    {
+      "name": "token-accounting",
+      "status": "candidate",
+      "domain": "product-operations",
+      "source": "CursorPluginKits token accounting methods"
+    },
+    {
+      "name": "bizops-agent",
+      "status": "candidate",
+      "domain": "product-operations",
+      "source": "BizOps skills and plugins"
+    },
+    {
+      "name": "devops-agent",
+      "status": "candidate",
+      "domain": "delivery-devops",
+      "source": "DevOps skills and plugins"
+    },
+    {
+      "name": "research-agent",
+      "status": "candidate",
+      "domain": "research-intelligence",
+      "source": "research and reporting skills"
+    },
+    {
+      "name": "evidence-based-reporting",
+      "status": "candidate",
+      "domain": "research-intelligence",
+      "source": "research and reporting skills"
+    },
+    {
+      "name": "context-compaction",
+      "status": "candidate",
+      "domain": "memory-context",
+      "source": "AIOV / semantic compaction methods"
+    }
+  ]
+}
