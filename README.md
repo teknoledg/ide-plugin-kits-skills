@@ -1,68 +1,71 @@
-<!--
-Purpose: Public open-source skills hub — MIT gate methodology (top-of-funnel)
-Last modified: 2026-06-12 | Author: Auto | Completeness: 100
--->
+# Teknoled-G Agent Skills
 
-# Gate methodology — MIT Cursor skills
+Portable, MIT-licensed skills for governed AI-assisted software delivery.
 
-**Free, MIT-licensed** agent skills for governed agentic delivery in Cursor.
+This repository is organised around a simple contract:
 
-| Layer | What you get |
-|-------|----------------|
-| **Methodology (this repo)** | G0–G5 planning gates + B0–B6 ship gates — `SKILL.md` + reference docs |
-| **Overview** | [Gate methodology on cursorpluginkits.com](https://cursorpluginkits.com/gate-methodology.html) |
-| **Enforcement (optional)** | [Cursor Plugin Kits storefront](https://cursorpluginkits.com/plugins.html) — rules, hooks, CI |
-| **Adoption (consultancy)** | [Teknoled-G AI integration](https://cursorpluginkits.com/consulting.html) |
+- `skills/` — portable `SKILL.md` capabilities. This is the public agent-facing surface.
+- `agents/` — reusable agent-role definitions that compose skills.
+- `tools/` — executable local/API helpers exposed to agents.
+- `mcp/` — MCP server manifests and integration guidance.
+- `rules/` — always-on policy and project governance.
+- `hooks/` — lifecycle enforcement and audit hooks.
+- `bundles/` — curated combinations of skills, agents, tools, rules, hooks and MCP.
+- `catalog/` — machine-readable registry and taxonomy.
+- `docs/` — architecture, authoring and contribution standards.
 
-Cursor’s native governance covers marketplace plumbing. These skills cover **accountability** — PASS/WAIVED rows, director ownership, verify-before-ship.
+## Skills
 
----
+| Domain | Skill | Purpose |
+|---|---|---|
+| Governance | [`governed-builds`](./skills/governed-builds/) | B0–B6 build, verify and release gates |
+| Governance | [`governed-delivery-generator`](./skills/governed-delivery-generator/) | Bootstrap the governed delivery stack |
+| Orchestration | [`hierarchical-agent-orchestration`](./skills/hierarchical-agent-orchestration/) | Director-led multi-agent delivery |
+| Design Engineering | [`hierarchical-atomic-design-system`](./skills/hierarchical-atomic-design-system/) | Tokenised hierarchical UI systems |
+| Documentation | [`multimodal-docs-suite`](./skills/multimodal-docs-suite/) | Governed multimodal specs and app manuals |
+| Security & Identity | [`multimodal-passwordless-auth`](./skills/multimodal-passwordless-auth/) | Passwordless auth architecture and wiring |
+| Design Engineering | [`ui-motion`](./skills/ui-motion/) | Accessible motion and interaction patterns |
 
-## Skills index
+## Install
 
-| Skill folder | `@` invoke | Storefront plugin |
-|--------------|------------|-------------------|
-| [governed-builds](./governed-builds/) | `@governed-builds` | [Governed Builds £149](https://cursorpluginkits.com/plugins.html#governed-builds) |
-| [hierarchical-agent-orchestration](./hierarchical-agent-orchestration/) | `@hierarchical-agent-orchestration` | [Agent Orchestration £199](https://cursorpluginkits.com/plugins.html#agent-orchestration) |
-| [hierarchical-atomic-design-system](./hierarchical-atomic-design-system/) | `@hierarchical-atomic-design-system` | [Design System £79](https://cursorpluginkits.com/plugins.html#design-system) |
-| [ui-motion](./ui-motion/) | `@ui-motion` | [UI Motion £49](https://cursorpluginkits.com/plugins.html#ui-motion) |
-| [multimodal-passwordless-auth](./multimodal-passwordless-auth/) | `@multimodal-passwordless-auth` | [Passwordless Auth £99](https://cursorpluginkits.com/plugins.html#passwordless-auth) |
-| [multimodal-docs-suite](./multimodal-docs-suite/) | `@multimodal-docs-suite` | [Multimodal Docs £69](https://cursorpluginkits.com/plugins.html#multimodal-docs) |
-| [governed-delivery-generator](./governed-delivery-generator/) | `@governed-delivery-generator` | [Enterprise Stack £399/yr](https://cursorpluginkits.com/plugins.html#enterprise-stack) |
-
-**Built by [Teknoled-G Limited](https://cursorpluginkits.com/consulting.html)** (Co. #16749208) — AI integration consultancy.
-
----
-
-## Quick install
+Install every skill into Cursor:
 
 ```bash
-git clone --depth 1 https://github.com/teknoledg/ide-plugin-kits-skills.git
-cp -r ide-plugin-kits-skills/governed-builds ~/.cursor/skills/governed-builds
+./install-all-skills.sh
 ```
 
-Or use `./install-all-skills.sh` in this repo.
+Or install one skill:
 
-Reload Cursor → invoke with `@governed-builds` (etc.).
+```bash
+cp -R skills/governed-builds ~/.cursor/skills/governed-builds
+```
 
----
+The skills remain plain folders containing `SKILL.md`, so they can also be adapted to other agents that support the Agent Skills convention.
 
-## Skills vs plugins
+## Architecture
 
-| Layer | `skills/` (OSS) | Plugins (storefront) |
-|-------|-----------------|----------------------|
-| Gate methodology | Yes | Same source, synced |
-| Cursor rules | — | Always-on |
-| Shell hooks | — | Yes |
-| App scaffolds + CI | — | Yes |
-| Team Marketplace kit | — | Yes |
+The public OSS layer is methodology, contracts and portable instructions. CursorPluginKits commercial plugins may add scaffolds, rules, hooks, CLIs, CI, MCP integrations and managed enforcement around the same methodology.
 
-Every skill README links to the matching plugin on [cursorpluginkits.com](https://cursorpluginkits.com/).
+See [`docs/SKILLS-ARCHITECTURE.md`](./docs/SKILLS-ARCHITECTURE.md) and [`catalog/skills.json`](./catalog/skills.json).
 
----
+## Distribution model
 
-## Sync policy (monorepo maintainers)
+```text
+Teknoled-G methodology
+        │
+        ▼
+Agent Skills (MIT)
+        │
+        ├── Cursor
+        ├── Claude / Agent Skills compatible runtimes
+        ├── Codex / compatible adapters
+        └── other coding agents
+        │
+        ▼
+CursorPluginKits plugins
+(rules · hooks · tools · MCP · CI · enforcement)
+```
 
-Plugin `skill/` folders are the authoring source. Re-export with `sync-from-plugins.sh` in the full kit repo.
+CursorPluginKits: https://cursorpluginkits.com/
 
-*Last updated: 2026-06-12*
+Built by Teknoled-G Limited.

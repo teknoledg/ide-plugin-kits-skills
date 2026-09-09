@@ -1,0 +1,7 @@
+{
+  "name": "teknoledg-agent-skills",
+  "displayName": "Teknoled-G Agent Skills",
+  "version": "0.1.0",
+  "description": "Portable skills for governed agentic software delivery, design engineering, documentation, security and orchestration.",
+  "skills": "./skills/"
+}
